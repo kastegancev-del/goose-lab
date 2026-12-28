@@ -412,7 +412,49 @@ h1{letter-spacing:-.04em}
 .pcard h3{line-height:1.35}.pcard .pbody{overflow-wrap:anywhere}
 .chips .chip{text-align:left;font-size:14px}
 @media(max-width:850px){.desk,.training,.gloss dl{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,1fr)}.net{grid-template-columns:1fr 1fr}.net svg{grid-row:1;grid-column:1/-1;max-height:180px}.net br{display:none}.tabs{grid-template-columns:repeat(2,1fr);gap:8px}.lab .btn{font-size:14px;padding:12px}.bench,#finish{padding:14px}.brief{font-size:17px}.steps button{font-size:13px}.part small{display:block;margin:0}.dial b{width:48px;height:48px;font-size:16px}.meterline{gap:5px}.training{gap:8px}}
-@media(max-width:480px){.steps{grid-template-columns:1fr 1fr}.steps button:last-child{grid-column:span 2}.lab,.machine,#play{padding:14px}.machine .net{gap:6px}#play .gcard{padding:10px}.part textarea{font-size:16px}}</style>
+@media(max-width:480px){.steps{grid-template-columns:1fr 1fr}.steps button:last-child{grid-column:span 2}.lab,.machine,#play{padding:14px}.machine .net{gap:6px}#play .gcard{padding:10px}.part textarea{font-size:16px}}.lesson,#dictionary{margin-top:42px}
+.lesson{padding:clamp(16px,3vw,36px);background:radial-gradient(ellipse at 12% 0,#332856,transparent 58%),#181b29;border:1px solid #554b82;border-radius:26px}
+.lesson h3,#dictionary h3{margin:0;font-size:clamp(26px,3.2vw,40px);line-height:1.2;letter-spacing:-.03em}
+.lesson>p,#dictionary>p,#verdict{color:#c6cce2}
+.experiment,#terms,#journey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.experiment{align-items:center;margin:26px 0}
+#phrase{font-size:clamp(21px,2.1vw,30px);line-height:1.35;font-weight:700}
+#phrase em{color:var(--lime);font-style:normal;text-shadow:0 0 24px #baff6266}
+#guess{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#guess button,.term button{font:inherit;cursor:pointer}
+#guess button{padding:9px 16px;border:1px solid #797399;border-radius:12px;background:#282743;color:white}
+#guess button:hover:not(:disabled),#guess .correct{border-color:var(--lime);color:var(--lime);background:#283c28}
+#guess .miss{border-color:#ff9f91;color:#ffaea1}
+.prob{background:#10121c;padding:22px;border-radius:18px}
+.prob small{color:#afb6d1;display:block;margin-top:15px;line-height:1.4}
+#odds>div{margin-top:12px}#odds strong{float:right;color:#e3ddff}
+#odds>div>div{background:#282b40;border-radius:9px;margin-top:4px}
+#odds i{display:block;border-radius:9px;height:9px;background:linear-gradient(90deg,#8970ff,#8be5ff);transition:width 1s ease}
+#journey{grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none;margin:0}
+#journey li{border:1px solid #383d55;padding:18px;border-radius:17px;color:#c7cce1;transition:.45s;font-size:15px}
+#journey b{display:block;margin-bottom:8px;color:#c5b6ff;font-size:18px}
+#journey li.now{background:#bafa6310;box-shadow:0 0 25px #bafa6317,inset 0 0 20px #bafa6308;border-color:#bcf778;color:white}
+#journey .now b{color:var(--lime)}
+#terms{align-items:start;gap:12px}
+.term{background:#1b1e2d;border:1px solid #363b53;border-radius:17px;overflow:hidden}
+.term:has(.word[aria-expanded=true]){border-color:#a994ff;box-shadow:0 0 22px #ac94ff18}
+.termHead{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;gap:10px;flex-wrap:wrap}
+.term .word,.term .skip{background:none;border:none;text-align:left;padding:5px 0;color:#f5f4ff}
+.term .word{font-size:18px;font-weight:700;flex:1}
+.word:before{content:'＋';color:#bdafff;margin-right:8px}
+.word[aria-expanded=true]:before{content:'−'}
+.term .simple{background:linear-gradient(110deg,#97ed81 12%,#bbff7a 35%,#e0ffce 45%,#69eda2 58%,#b4fa75 85%);background-size:240% 100%;color:#0a2b17;border:0;border-radius:11px;font-size:14px;font-weight:700;padding:10px 14px;animation:limewave 3.6s ease-in-out infinite alternate}
+@keyframes limewave{0%{background-position:0 0;box-shadow:0 0 4px #80f78133}50%{box-shadow:0 0 18px #76ff8877}100%{background-position:100% 0;box-shadow:0 0 5px #93fa7b33}}
+.definition{padding:14px 18px;border-top:1px solid #373b52;animation:liftDef .32s ease}
+@keyframes liftDef{from{opacity:0;transform:translateY(-8px)}}
+.definition small,.term .skip{color:#c6b7ff;font-weight:600}.definition[data-mode=easy] small{color:var(--lime)}
+.definition p{margin:6px 0;color:#f0f3ff}
+.writing:after{content:'▏';color:var(--lime)}
+.term .skip{font-size:14px;text-decoration:underline}
+@media(max-width:900px){#terms,.experiment,#journey{grid-template-columns:minmax(0,1fr)}#journey{gap:10px}.termHead{padding:12px}.prob{padding:16px}.term .word{min-width:115px}.term .simple{padding:10px;font-size:13px}}
+@media(max-width:430px){.term .word{flex-basis:100%}.termHead{gap:3px}.term .simple{width:100%}}
+
+</style>
 </head>
 <body id="top">
 
@@ -481,8 +523,18 @@ h1{letter-spacing:-.04em}
 <p class="lead">Проследи путь вопроса до ответа. Нажимай на этапы или запусти схему целиком.</p>
 <div class="machine"><div class="net"><div id="netInput">Как работает<br> двигатель?</div><svg viewBox="0 0 360 200" id="network" aria-label="Упрощённая схема связей между слоями нейросети" role="img"></svg><div id="netOutput">Поршень<br> движется…</div></div>
 <div class="steps"></div><div class="row"><p id="explain" aria-live="polite"></p><button class="btn small" id="runNet">▶ Запустить</button></div></div>
-<div class="training"><h3>Как модель учится?</h3><div><b>01 &nbsp; Прогноз</b>На примере «Вода замерзает при…» модель оценивает, какие токены могут идти дальше.</div><div><b>02 &nbsp; Ошибка</b>Программа сравнивает прогноз со следующим токеном из учебного текста. Чем ниже его вероятность, тем больше ошибка.</div><div><b>03 &nbsp; Поправка</b>Программа понемногу меняет веса связей, чтобы уменьшить ошибку. Цикл повторяется на множестве примеров.</div></div>
-<details open class="gloss"><summary>Словарь нейросетей</summary><dl></dl></details></section>
+<article class="lesson" id="learn">
+<span class="eyebrow">Мини-эксперимент</span><h3>Как модель учится?</h3>
+<p>Представь, что конец фразы закрыли ладонью. Какое слово ты поставишь на место пропуска?</p>
+<div class="experiment">
+<div><div id="phrase"></div><div id="guess"></div><p id="verdict" aria-live="polite"></p><button class="btn small" id="advance"></button></div>
+<div class="prob"><b id="chartLabel">Прогноз до тренировки</b><div id="odds"></div><small>Условный пример с тремя вариантами. Для простоты считаем каждое слово одним токеном.</small></div>
+</div>
+<ol id="journey"><li><b>01　Угадать</b>Модель читает начало фразы и каждому продолжению даёт свой шанс. Чем длиннее полоска, тем вероятнее слово.</li><li><b>02　Сверить</b>Программа открывает следующее слово из учебного текста. Чем меньше шансов модель ему дала, тем больше ошибка.</li><li><b>03　Подстроить</b>Программа немного меняет числа внутри сети, её веса. После многих похожих примеров модель чаще выбирает подходящее слово.</li></ol>
+</article>
+<article id="dictionary"><h3>Словарь нейросетей</h3><p>Нажми на термин для точного определения. Зелёная кнопка покажет пример из жизни.</p>
+<div id="terms"></div></article></section>
+
 
 
 
@@ -1555,8 +1607,66 @@ $('#fixerBtn').onclick=()=>{
 $('#take').onclick=()=>copyText($('#finalText').textContent);
 $('#saveFix').onclick=()=>{let a=$$('#parts textarea').map(t=>t.value.trim());addToLibrary({title:(a[1]||$('#finalText').textContent).slice(0,80),body:$('#finalText').textContent,role:'',when:'Из мастерской промтов.'})};
 resetFix();;
-const words={'Нейрон':'Элемент сети, который выполняет вычисление над числами.','Слой':'Группа элементов, которая обрабатывает данные и передаёт результат дальше.','Вес':'Число, от которого зависит сила влияния одного сигнала на другой.','Токен':'Фрагмент текста. Например, часть слова, целое слово или знак.','Внимание':'Механизм, который помогает учитывать связи между токенами.','Контекстное окно':'Сколько токенов модель может учесть одновременно.','Температура':'Настройка случайности при выборе следующего токена.','Галлюцинация':'Правдоподобный ответ, в котором модель выдумала факт.','Инструкция и данные':'Инструкция говорит, что сделать. Данные — материал, к которому её применяют.'};
-$('.gloss dl').innerHTML=Object.entries(words).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+const lessons=[
+['У треугольника три',['угла','круга','центра'],[30,50,20],[94,4,2],0],
+['Вокруг Земли вращается',['Солнце','Луна','Марс'],[55,30,15],[9,87,4],1],
+['У квадрата все стороны',['длинные','короткие','равны'],[43,36,21],[5,4,91],2]];
+let scene=0,phase=0;
+function illuminate(n){phase=n;Array.from(document.querySelectorAll('#journey li')).forEach((el,i)=>el.classList.toggle('now',n===i))}
+function experiment(){
+ const [lead,options,before,after,answer]=lessons[scene];
+ illuminate(0);$('#phrase').innerHTML=lead+' <em>…</em>';$('#verdict').textContent='';$('#advance').hidden=true;
+ $('#chartLabel').textContent='Прогноз до тренировки';
+ $('#odds').innerHTML=options.map((word,i)=>`<div>${word}<strong>${before[i]}%</strong><div><i style="width:${before[i]}%"></i></div></div>`).join('');
+ $('#guess').innerHTML=options.map(word=>'<button>'+word+'</button>').join('');
+ $$('#guess button').forEach((button,j)=>button.onclick=()=>{
+ illuminate(1);$$('#guess button').forEach((b,k)=>{b.disabled=true;b.classList.toggle('correct',k===answer);b.classList.toggle('miss',k===j&&k!==answer)});
+ $('#phrase em').textContent=options[answer]+'.';
+ $('#verdict').textContent=(j===answer?'Ты угадал! ':'В учебном тексте стоит «'+options[answer]+'». ')+'Модель дала этому слову всего '+before[answer]+'%. Посмотрим, что изменит тренировка.';
+ $('#advance').hidden=false;$('#advance').textContent='Показать после обучения →';
+ });
+ $('#advance').onclick=()=>{
+ if(phase===2){scene=(scene+1)%lessons.length;experiment();return}
+ illuminate(2);$('#chartLabel').textContent='После множества примеров';
+ $$('#odds i').forEach((bar,i)=>{bar.style.width=after[i]+'%';bar.parentNode.parentNode.querySelector('strong').textContent=before[i]+'% → '+after[i]+'%';if(i===answer)bar.style.background='var(--lime)'});
+ $('#verdict').textContent='Теперь «'+options[answer]+'» на первом месте. Даже высокий шанс не гарантирует верный ответ. Это демонстрация, твои нажатия не обучают настоящую модель.';
+ $('#advance').textContent='Другая фраза ↻'
+ }
+}
+experiment();
+const glossary=[
+['Токен','Фрагмент текста, который языковая модель обрабатывает как одну единицу.','Представь конструктор из кусочков текста. Слово «пароход» может стать двумя деталями «паро» и «ход». Даже точка бывает отдельной деталью. У разных моделей разбиение отличается.'],
+['Нейрон','Элемент нейросети, который принимает числа, выполняет вычисление и выдаёт результат.','Как маленький калькулятор в большой команде. Например, один нейрон может сильнее реагировать на светлую полоску на фото. Вместе множество нейронов помогают распознать целый рисунок.'],
+['Слой','Группа элементов сети, которая преобразует входные данные и передаёт результат дальше.','Представь эстафету. При распознавании картинки первые слои могут выделить линии, следующие заметят формы, а в конце сеть сможет отличить велосипед от самоката.'],
+['Вес','Параметр модели, который определяет, как входной сигнал влияет на результат вычисления.','Похож на регулятор громкости. Один сигнал можно усилить, другой приглушить. Во время обучения программа настраивает множество таких регуляторов.'],
+['Внимание','Механизм, который определяет, насколько сильно информация из разных токенов влияет на обработку текущего токена.','Прочитай «Я взял ключ и открыл дверь». Слово «дверь» помогает понять, о каком ключе речь. Внимание позволяет модели учитывать такие связи, даже если слова далеко друг от друга.'],
+['Контекстное окно','Максимальное число токенов, которое модель может учитывать за один раз.','Представь школьную доску. Пока на ней видны и условие, и твои вычисления, их можно сравнивать. Если места больше нет, часть старой записи придётся стереть или сократить.'],
+['Температура','Параметр генерации, который меняет распределение вероятностей перед выбором следующего токена.','При низкой температуре модель чаще выбирает привычное продолжение. При высокой у редких вариантов больше шансов. Для сказки это интересно, но правильность фактов такая настройка не гарантирует.'],
+['Галлюцинация','Правдоподобное, но недостоверное или выдуманное утверждение в ответе модели.','Модель может уверенно назвать книгу и её автора, хотя такой книги нет. Проверь название в библиотечном каталоге. Убедительный тон сам по себе ничего не доказывает.'],
+['Инструкция и данные','Инструкция задаёт действие, а данные представляют собой материал, над которым его выполняют.','В запросе «Переведи на английский фразу „Закрой окно“» твоя команда — перевести. Слова «Закрой окно» нужно перевести, а не выполнить.']
+];
+let typing;
+const terms=$('#terms');
+terms.innerHTML=glossary.map(([name],i)=>`<div class="term"><div class="termHead"><button class="word" aria-expanded="false" aria-controls="def${i}">${name}</button><button class="simple" aria-controls="def${i}" aria-label="Объяснить проще: ${name}">Объяснить проще</button></div><div id="def${i}" class="definition" hidden><small></small><p></p><button class="skip">Показать сразу</button></div></div>`).join('');
+let complete=()=>{};
+$$('.term').forEach((el,i)=>{
+ const [name,exact,easy]=glossary[i],word=el.querySelector('.word'),box=el.querySelector('.definition'),p=box.querySelector('p'),skip=box.querySelector('.skip'),btn=el.querySelector('.simple');
+ function openDef(simple){
+ complete();
+ const close=!simple&&!box.hidden&&box.dataset.mode==='exact';
+ if(close){box.hidden=true;word.setAttribute('aria-expanded','false');return}
+ box.dataset.mode=simple?'easy':'exact';word.setAttribute('aria-expanded','true');box.hidden=false;
+ box.querySelector('small').textContent=simple?'Простыми словами':'Точное определение';
+ let str=simple?easy:exact,n=0;p.textContent='';p.classList.add('writing');skip.hidden=false;
+ complete=()=>{clearInterval(typing);p.textContent=str;p.classList.remove('writing');skip.hidden=true};
+ skip.onclick=complete;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){complete();return}
+ typing=setInterval(()=>{p.textContent=str.slice(0,++n);if(n>=str.length)complete()},simple?24:35)
+ }
+ word.onclick=()=>openDef(false);btn.onclick=()=>openDef(true)
+});
+
+
 const netSteps=[['Запрос','Попросим Гуся объяснить, как работает двигатель. Модель получает текст вопроса.'],['Токены','Программа делит текст на фрагменты и превращает их в числа. Границы токенов зависят от модели.'],['Связи','Слои сети обрабатывают числа. Внимание помогает связать слово «двигатель» с вопросом о принципе работы.'],['Прогноз','Модель оценивает вероятности продолжений. Ответ может начаться со слов «Поршень» или «Внутри».'],['Ответ','Программа выбирает токен и добавляет его к тексту. Цикл повторяется, пока ответ не закончится. Факты нужно проверить.']];
 let network='',nodes='',timer,stage=0;
 const layers=[3,5,6,5,3].map((n,i)=>Array.from({length:n},(_,j)=>[20+80*i,100+(j-(n-1)/2)*33]));
