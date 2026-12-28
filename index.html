@@ -510,6 +510,8 @@ body.day{color-scheme:light;--lime:#24622a;--violet:#5c409d;--ink:#f3f5ff;--mute
 .day .brand svg{filter:brightness(.55)}.day .pbody mark{background:#ffdf89}.day .dial b{font-size:17px}
 .pcard-actions{flex-wrap:wrap}.dial b{font-size:17px}
 @media(max-width:500px){.dial b{font-size:14px}.mode4 .btn{font-size:12px;padding:8px}.nav-links a{font-size:13px}.day .dial b{font-size:14px}}
+.litbar{height:6px;border-radius:8px;background:#8886;margin-bottom:24px}.litbar i{display:block;height:100%;background:var(--lime);transition:width .4s}
+#detective h3{margin:0 0 16px;font-size:clamp(25px,3vw,36px)}#detective small{color:var(--violet);font-weight:bold}.pick4{white-space:pre-line;line-height:1.55;font-family:Georgia,serif;font-size:clamp(18px,2vw,22px)}.pick4 b{display:block;font:700 15px Arial;margin-bottom:14px;color:var(--violet)}.pick4:disabled{opacity:1;cursor:default}.pick4.real4 b{color:var(--lime)}.pick4.ai4 b{color:#ffa799}.day .pick4.ai4 b{color:#9e3326}
 </style>
 </head>
 <body id="top"><canvas id="mesh" aria-hidden="true"></canvas><div id="boot">Гусь подключается…</div><aside id="friend"><div role="status" id="advice"></div><button id="mascot" aria-label="Подсказка Гуся"></button><button id="hideBird" aria-label="Свернуть или вернуть Гуся">×</button></aside>
@@ -520,8 +522,8 @@ body.day{color-scheme:light;--lime:#24622a;--violet:#5c409d;--ink:#f3f5ff;--mute
 
 <nav aria-label="Разделы"><div class="nav-in">
 <a class="brand" href="#top"><svg width="35" height="38" viewBox="0 0 40 40" fill="none" stroke="#c1fa63" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h14M16 5v11L5 32q-1 4 4 4h22q5 0 4-4L24 16V5"/><path d="M11 24q5-4 10 0t8 0L35 34H6Z" fill="#c1fa63"/><circle cx="19" cy="29" r="2" fill="#11141b" stroke="none"/></svg>Промт-лаборатория</a>
-<div class="quick"><a href="#fixer">Мастерская</a><a href="#compare">Чат</a><a href="#game">Игра</a></div><a class="profileLink" href="#profile">Мой прогресс</a><button id="theme">☀</button><button id="menu" aria-expanded="false" aria-controls="links">Меню ☰</button>
-<div class="nav-links" id="links"><a href="#rzkf">РЗКФ</a><a href="#science">Наука</a><a href="#razbor">Разбор</a><a href="#constructor">Конструктор</a><a href="#fixer">Починка</a><a href="#library">Библиотека</a><a href="#game">Игра</a><a href="#quiz">Тест</a><a href="#tokens">Токены</a><a href="#compare">Сравнение и чат</a><a href="#setup">Установка и модели</a><a href="#authors">Человек или ИИ?</a><a href="#profile">Мой кабинет</a></div>
+<div class="quick"><a href="#fixer">Мастерская</a><a href="#authors">Детектив</a><a href="#game">Игра</a></div><a class="profileLink" href="#profile">Мой прогресс</a><button id="theme">☀</button><button id="menu" aria-expanded="false" aria-controls="links">Меню ☰</button>
+<div class="nav-links" id="links"><a href="#rzkf">РЗКФ</a><a href="#science">Наука</a><a href="#razbor">Разбор</a><a href="#constructor">Конструктор</a><a href="#fixer">Починка</a><a href="#library">Библиотека</a><a href="#game">Игра</a><a href="#quiz">Тест</a><a href="#compare">Запрос и ответ</a><a href="#setup">Настройка Goose</a><a href="#authors">Человек или ИИ?</a><a href="#profile">Мой кабинет</a></div>
 </div></nav>
 <header>
 <div class="intro">
@@ -621,9 +623,9 @@ body.day{color-scheme:light;--lime:#24622a;--violet:#5c409d;--ink:#f3f5ff;--mute
 
 
 
-<section id="tokens"><span class="eyebrow">Работа с текстом</span><h2>Как модель видит <span class="grad">слова</span></h2>
-<p class="lead">Измени фразу. Цвет показывает границы условных токенов, а точка внутри пробела помогает его заметить. Это учебная разбивка, у каждой модели свой словарь.</p>
-<div class="pad"><input class="entry" id="tok" maxlength="400" aria-label="Текст для разбивки" value="Гусь решает уравнение!"><div id="pieces"></div><b id="totals"></b></div></section>
+
+
+
 <section id="razbor">
   <span class="eyebrow reveal">Практика</span>
   <h2 class="reveal">Разбор <span class="grad">настоящего промта</span></h2>
@@ -650,8 +652,8 @@ body.day{color-scheme:light;--lime:#24622a;--violet:#5c409d;--ink:#f3f5ff;--mute
 
 <section id="compare"><span class="eyebrow">До и после</span><h2>Как запрос меняет <span class="grad">ответ</span></h2>
 <div class="row" id="situation"></div><div class="duo" id="examples4"></div><p class="lead">Это примеры возможных ответов. Модель может ответить иначе.</p>
-<h3>Учебный чат с Гусем</h3><div class="pad"><p>Попробуй попросить подсказку или полное решение. Симулятор выбирает готовые ответы по словам в запросе и работает без подключения к ИИ.</p><div id="talk" role="log"></div>
-<form class="row" id="ask"><input id="chatInput" class="entry" maxlength="500" required placeholder="Дай подсказку к уравнению" aria-label="Сообщение Гусю"><button class="btn">Отправить</button><button type="button" class="btn ghost" id="erase">Очистить</button></form></div></section>
+</section>
+
 <section id="constructor">
   <span class="eyebrow reveal">Инструмент</span>
   <h2 class="reveal">Собери свой <span class="grad">промт</span></h2>
@@ -733,9 +735,9 @@ body.day{color-scheme:light;--lime:#24622a;--violet:#5c409d;--ink:#f3f5ff;--mute
 <section id="setup"><span class="eyebrow">Практикум для Windows</span><h2>Как приручить <span class="grad">Гуся</span></h2>
 <p class="lead">Goose показывает диалог. Ollama запускает модель на компьютере. Модель составляет ответ. Для установки и загрузки файлов нужен интернет.</p>
 <div class="pad duo"><div><div class="row" id="walk"></div><div id="direction"></div></div><div id="photo"></div></div>
-<p class="muted">Снимки из проектной работы. В разных версиях названия кнопок могут отличаться. <a href="https://goose-docs.ai/docs/getting-started/providers/" target="_blank" rel="noopener">Настройки Goose</a> и <a href="https://docs.ollama.com/quickstart" target="_blank" rel="noopener">руководство Ollama</a>.</p>
-<h3>Какая модель подойдёт?</h3><p>Выбери две версии для сравнения. Размер файла на диске не показывает, сколько оперативной памяти займёт модель или насколько точным будет ответ.</p>
-<div class="duo" id="models"></div><p id="difference"></p></section>
+<p class="muted">Снимки из проектной работы. В разных версиях названия кнопок могут отличаться.</p></section>
+
+
 <section id="game"><span class="eyebrow">Практика</span><h2>Собери <span class="grad">точный промт</span></h2><p class="lead">Шесть раундов. Выбери по одной карточке в каждом блоке. Проверяй детали задания. За верную карточку получишь 10 очков, за ошибку в сборке потеряешь одну жизнь.</p><div class="mode4 row" id="gameMode"></div><div id="play"></div></section>
 
 
@@ -761,7 +763,7 @@ body.day{color-scheme:light;--lime:#24622a;--violet:#5c409d;--ink:#f3f5ff;--mute
 
 
 
-<section id="authors"><span class="eyebrow">Литературный детектив</span><h2>Человек или <span class="grad">нейросеть?</span></h2><p class="lead">Найди подлинную строчку из рассказа среди двух похожих отрывков. Второй текст написал ИИ для игры. По стилю нельзя надёжно определить авторство, поэтому после выбора откроется источник.</p><div id="detective" class="pad"></div></section>
+<section id="authors"><span class="eyebrow">Литературный детектив</span><h2>Человек или <span class="grad">нейросеть?</span></h2><p class="lead">10 раундов, 10 авторов. Найди цитату из книги. Второй вариант написал ИИ. После выбора увидишь название произведения и подсказку о стиле автора.</p><div id="detective" class="pad"></div></section>
 <section id="quiz">
   <span class="eyebrow reveal">Проверка</span>
   <h2 class="reveal">Мини-тест <span class="grad">по РЗКФ и ИИ</span></h2>
@@ -1110,12 +1112,12 @@ $$("#filters .fchip").forEach(chip => {
    ========================================================= */
 const get4=(k,d)=>{try{return JSON.parse(localStorage.getItem('lab4-'+k))??d}catch{return d}},put4=(k,v)=>{try{localStorage.setItem('lab4-'+k,JSON.stringify(v))}catch{}};
 let stats4=get4('stats',{round:0,tests:[],best:0,awards:[],detect:0}),mode=get4('mode',1),qMode=mode,gm=mode;
-const modes=['Новичок','Специалист','Эксперт'],badges={'Токеновед':'Измени фразу в разделе токенов','Редактор':'Проверь запрос с четырьмя частями','Исследователь':'Сравни две модели','Детектив':'Угадай все три цитаты','Укротитель Гуся':'Пройди шесть раундов','Мастер РЗКФ':'Набери 8 из 10 в тесте'};
+const modes=['Новичок','Специалист','Эксперт'],badges={'Токеновед':'Открой термин «Токен» в словаре','Редактор':'Проверь запрос с четырьмя частями','Исследователь':'Посмотри результат обучения','Детектив':'Угадай все 10 цитат','Укротитель Гуся':'Пройди шесть раундов','Мастер РЗКФ':'Набери 8 из 10 в тесте'};
 function save4(){put4('stats',stats4);paint4()}
 function reward(n){if(stats4.awards.includes(n))return;stats4.awards.push(n);save4();cheer('★ '+n);toast('Достижение «'+n+'»')}
 function paint4(){
  let s=stats4;
- $('#stats').innerHTML=[['Сборка',s.round+'/6'],['Тест',s.best+'/10'],['Детектив',s.detect+'/3'],['Награды',s.awards.length+'/6']].map(([n,v])=>'<div><strong>'+v+'</strong>'+n+'</div>').join('');
+ $('#stats').innerHTML=[['Сборка',s.round+'/6'],['Тест',s.best+'/10'],['Детектив',(s.detect10||0)+'/10'],['Награды',s.awards.length+'/6']].map(([n,v])=>'<div><strong>'+v+'</strong>'+n+'</div>').join('');
  $('#awards').innerHTML=Object.entries(badges).map(([k,v])=>'<div class="'+(s.awards.includes(k)?'earned':'')+'"><b>'+(s.awards.includes(k)?'★ ':'☆ ')+k+'</b><small>'+v+'</small></div>').join('');
  $('#recent').textContent='Последние тесты · '+(s.tests.join(' • ')||'Пока нет результатов');
  $('#myPrompts').textContent='Открыть мои промты ('+loadUserPrompts().length+')';
@@ -1732,7 +1734,7 @@ function experiment(){
  });
  $('#advance').onclick=()=>{
  if(phase===2){scene=(scene+1)%lessons.length;experiment();return}
- illuminate(2);$('#chartLabel').textContent='После множества примеров';
+ illuminate(2);reward('Исследователь');$('#chartLabel').textContent='После множества примеров';
  $$('#odds i').forEach((bar,i)=>{bar.style.width=after[i]+'%';bar.parentNode.parentNode.querySelector('strong').textContent=before[i]+'% → '+after[i]+'%';if(i===answer)bar.style.background='var(--lime)'});
  $('#verdict').textContent='Теперь «'+options[answer]+'» на первом месте. Даже высокий шанс не гарантирует верный ответ. Это демонстрация, твои нажатия не обучают настоящую модель.';
  $('#advance').textContent='Другая фраза ↻'
@@ -1756,7 +1758,7 @@ terms.innerHTML=glossary.map(([name],i)=>`<div class="term"><div class="termHead
 let complete=()=>{};
 $$('.term').forEach((el,i)=>{
  const [name,exact,easy]=glossary[i],word=el.querySelector('.word'),box=el.querySelector('.definition'),p=box.querySelector('p'),skip=box.querySelector('.skip'),btn=el.querySelector('.simple');
- function openDef(simple){
+ function openDef(simple){if(i===0)reward('Токеновед');
  complete();
  const close=!simple&&!box.hidden&&box.dataset.mode==='exact';
  if(close){box.hidden=true;word.setAttribute('aria-expanded','false');return}
@@ -1933,23 +1935,24 @@ const cases4=[
 let subject4=0;
 function compare4(i){
  subject4=i;const c=cases4[i];$('#situation').innerHTML=cases4.map((x,j)=>'<button class="btn small '+(i===j?'':'ghost')+'" onclick="compare4('+j+')">'+x[0]+'</button>').join('');
- $('#examples4').innerHTML=[1,3].map(n=>'<div class="pad"><b>'+(n===1?'Сразу ответ':'Подсказка по РЗКФ')+'</b><p>'+c[n]+'</p><blockquote>'+c[n+1]+'</blockquote><button class="btn ghost small" onclick="send4(cases4[subject4]['+n+'])">В чат ↓</button></div>').join('');
- $('#talk').textContent='Гусь · '+c[0]+'. '+c[1];$('#chatInput').placeholder='Попроси подсказку или решение'
+ $('#examples4').innerHTML=[1,3].map(n=>'<div class="pad"><b>'+(n===1?'Сразу ответ':'Подсказка по РЗКФ')+'</b><p>'+c[n]+'</p><blockquote>'+c[n+1]+'</blockquote></div>').join('');
 }
-function send4(raw){let t=raw.trim();if(!t)return;
- let i=/range|python|цикл/i.test(t)?2:/12\s*в|ом\b|ом[а ]|сил[уы] тока|физик/i.test(t)?1:/3\s*\(|алгебр|уравнен/i.test(t)?0:subject4;
- let c=cases4[i],ans=/подсказ|без ответ|вопрос|намек|намёк|формул|не решай|не называй|один шаг/i.test(t)?c[4]:/подроб|реши|решение|объясн|пошаг|разбер/i.test(t)?c[5]:/ответ|сколько|найди/i.test(t)?c[2]:'Я знаю только три задачи из карточек. Выбери тему и напиши «Дай подсказку» или «Объясни решение».';
- $('#talk').insertAdjacentHTML('beforeend','<p>Ты · '+esc(t)+'</p><blockquote>Гусь · '+c[0]+'<br>'+ans+'</blockquote>');$('#talk').scrollTop=$('#talk').scrollHeight;$('#chatInput').value=''
-}
-$('#ask').onsubmit=e=>{e.preventDefault();send4($('#chatInput').value)};$('#erase').onclick=()=>compare4(subject4);compare4(0);
-function split4(){
- let v=$('#tok').value,pieces=v.match(/[\p{L}\p{M}]{1,5}|\d{1,3}|[^\p{L}\p{M}\d]/gu)||[];
- $('#pieces').innerHTML=pieces.map(t=>'<span>'+esc(t===' '?'·':t)+'</span>').join('');
- $('#totals').textContent='Условных токенов: '+pieces.length+'   /   Символов: '+Array.from(v).length
-}
-$('#tok').oninput=()=>{split4();if($('#tok').value.trim())reward('Токеновед')};split4();
+compare4(0);
+
+
+
+
+
+
+
+
+
+
+
+
+
 const manual=[
-['Установи программы','Скачай <a href="https://ollama.com/download/windows" target="_blank">Ollama</a> и <a href="https://goose-docs.ai/docs/getting-started/installation/" target="_blank">Goose Desktop</a>. Запусти Ollama и открой PowerShell. Проверь версию. В каталоге найди сборку с точным именем qwen3:4b-instruct.',['ollama --version'],'Карточка Qwen в каталоге Ollama',2],
+['Установи программы','Скачай Ollama и Goose Desktop. Запусти Ollama и открой PowerShell. Проверь версию. В каталоге найди сборку с точным именем qwen3:4b-instruct.',['ollama --version'],'Карточка Qwen в каталоге Ollama',2],
 ['Загрузи Qwen','Выполняй команды по очереди. Первая скачает около 2,5 ГБ. Вторая покажет список моделей. Последняя откроет диалог. Напиши «Сколько будет 2 + 2?», затем выйди командой /bye.',['ollama pull qwen3:4b-instruct','ollama list','ollama run qwen3:4b-instruct'],'Модель для загрузки',2],
 ['Подключи Goose','В Goose открой Settings, затем Models и Configure providers. Выбери Ollama. Если программа запросит адрес, укажи http://127.0.0.1:11434. Сохрани и выбери qwen3:4b-instruct в Switch models.',[],'Окно первого запуска Goose',3],
 ['Настрой репетитора','Создай новый чат и вставь запрос. Если нет ответа, сверь адрес и имя модели. Для проверки без сети отключи интернет после загрузки и задай новый пример.',['Ты репетитор по математике. Я в 8 классе. Решаю 4(x − 3) = 20. Дай один шаг без ответа.'],'Новый диалог Goose',4],
@@ -1960,22 +1963,48 @@ function guide4(i){let [title,txt,cmd,caption,img]=manual[i];
  $('#photo').innerHTML='<img alt="'+caption+'" src="'+shots[img]+'"><small>'+caption+'</small>'
 }
 guide4(0);
-const model4=[['Qwen3 4B Instruct','4 млрд','2,5 ГБ','В проекте проверяем, умеет ли модель дать одну подсказку.','qwen3:4b-instruct',2.5],['Gemma 2 2B','около 2,6 млрд','1,6 ГБ','Можно проверить, насколько понятно модель пересказывает параграф.','gemma2:2b',1.6],['DeepSeek R1 1.5B','около 1,8 млрд','1,1 ГБ','Компактная версия для экспериментов с рассуждениями. Сравни ход решения с учебником.','deepseek-r1:1.5b',1.1],['GigaChat','зависит от версии','облачный сервис','В браузере можно составлять вопросы на русском. Для работы через сайт нужен интернет.','',0]];
-$('#models').innerHTML=[0,1].map(i=>'<div class="pad"><select class="entry" aria-label="Модель '+(i+1)+'">'+model4.map((m,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+m[0]+'</option>').join('')+'</select><div></div></div>').join('');
-function compareModels(){
- let pair=$$('#models select').map(s=>{let m=model4[s.value];s.nextElementSibling.innerHTML='<h3>'+m[2]+'</h3><p>Параметры · '+m[1]+'</p><p>'+m[3]+'</p><a target="_blank" href="'+(m[4]?'https://ollama.com/library/'+m[4]:'https://giga.chat/')+'">Открыть '+m[0]+' ↗</a>';return m});
- $('#difference').textContent=pair[0]===pair[1]?'Выбери другую модель во втором списке.':pair.every(m=>m[5])?'Разница в размере загрузки около '+Math.abs(pair[0][5]-pair[1][5]).toFixed(1).replace('.',',')+' ГБ. Для запуска также нужна свободная оперативная память.':'При работе через облачный сервис файл модели на компьютер скачивать не нужно.'
-}
-$$('#models select').forEach(s=>s.onchange=()=>{compareModels();if($('#models select').value!==$$('#models select')[1].value)reward('Исследователь')});compareModels();
-const passages=[['Шли по лесу два товарища, и выскочил на них медведь.','Два приятеля шли лесом и вдруг увидели на тропинке медведя.','Два товарища'],['Один корабль обошел вокруг света и возвращался домой.','Обогнув земной шар, корабль держал путь в родную гавань.','Прыжок'],['Медведь подошел к нему и стал нюхать: он и дышать перестал.','Медведь наклонился к нему и обнюхал его, а тот затаил дыхание.','Два товарища']];
+const passages=[
+['Лев Толстой','Два товарища','Шли по лесу два товарища, и выскочил на них медведь.','Два товарища шли лесом, как вдруг им навстречу выбежал медведь.','Толстой начинает с действия, а героев называет только после слов «по лесу».'],
+['Александр Пушкин','Зимнее утро','Мороз и солнце; день чудесный!\nЕще ты дремлешь, друг прелестный…','Мороз и солнце за окном!\nА ты всё спишь волшебным сном…','В оригинале рифмуются два прилагательных, «чудесный» и «прелестный».'],
+['Иван Крылов','Ворона и Лисица','Вороне где-то бог послал кусочек сыру…','Ворона как-то раздобыла ломтик сыра…','Примета авторской строки — старинная форма «сыру».'],
+['Михаил Лермонтов','Парус','Белеет парус одинокий\nВ тумане моря голубом!..','Белеет парус в синем море,\nОкутан дымкой голубой…','В оригинале парус назван одиноким. Это слово сразу задаёт настроение.'],
+['Иван Тургенев','Муму','В одной из отдаленных улиц Москвы, в сером доме с белыми колоннами…','На одной из дальних московских улиц, в сером доме с колоннами у входа…','Тургенев использует необычное сегодня «в одной из… улиц» и указывает цвет колонн.'],
+['Афанасий Фет','Я пришёл к тебе с приветом…','Я пришел к тебе с приветом,\nРассказать, что солнце встало…','Я пришёл к тебе с рассветом,\nРассказать, как утро встало…','У Фета человек приходит «с приветом». Рассвет появляется через образ восходящего солнца.'],
+['Николай Гоголь','Ночь перед Рождеством','Последний день перед Рождеством прошел. Зимняя, ясная ночь наступила.','Миновал последний день перед Рождеством. Наступила ясная зимняя ночь.','Гоголь ставит глаголы «прошел» и «наступила» в конец обоих предложений.'],
+['Фёдор Тютчев','Весенняя гроза','Люблю грозу в начале мая,\nКогда весенний, первый гром…','Люблю грозу в разгаре мая,\nКогда гремит весенний гром…','У Тютчева важны начало мая и первый гром. Обе детали говорят о пробуждении природы.'],
+['Антон Чехов','Каштанка','Молодая рыжая собака — помесь таксы с дворняжкой — очень похожая мордой на лисицу…','Рыжая молодая собачка, помесь дворняжки с таксой, с острой лисьей мордочкой…','Чехов прямо сравнивает собаку с лисицей и сначала называет её возраст.'],
+['Николай Некрасов','Крестьянские дети','Однажды, в студеную зимнюю пору,\nЯ из лесу вышел; был сильный мороз.','Однажды зимой, в незнакомую пору,\nЯ вышел из леса в трескучий мороз.','Обрати внимание на обороты «в студеную зимнюю пору» и «из лесу».']
+];
 let d4=0,score4=0;
 function detective(){
- let el=$('#detective');
- if(d4===3){stats4.detect=Math.max(stats4.detect,score4);save4();if(score4===3)reward('Детектив');el.innerHTML='<h3>Верно '+score4+' из 3</h3><p>Даже близкий пересказ может звучать как оригинал. Сверяй цитаты с книгой.</p><button class="btn" onclick="d4=score4=0;detective()">Сыграть снова</button>';return}
- let p=passages[d4],order=shuffle([0,1]);el.innerHTML='<b>Раунд '+(d4+1)+' из 3</b><div class="duo">'+order.map((n,j)=>'<button class="pick4">'+(j?'Б':'А')+' · '+p[n]+'</button>').join('')+'</div><div role="status" id="answer4"></div>';
- $$('.pick4').forEach((b,j)=>b.onclick=()=>{let ok=order[j]===0;if(ok){score4++;cheer('Верно! Это Толстой.')}$$('.pick4').forEach((a,k)=>{a.disabled=true;a.classList.add(order[k]?'ai4':'real4')});$('#answer4').innerHTML='<p>'+(ok?'Верно! ':'Посмотри на оригинал. ')+'Текст '+(order[0]?'Б':'А')+' написал Лев Толстой, «'+p[2]+'». Второй вариант — пересказ ИИ. <a target="_blank" href="https://ru.wikisource.org/wiki/Четвёртая_русская_книга_для_чтения_I_(Лев_Толстой)">Сверить с книгой</a></p><button class="btn small" onclick="d4++;detective()">'+(d4===2?'Итоги':'Далее →')+'</button>'})
+ const el=$('#detective'),total=passages.length;
+ if(d4===total){
+ stats4.detect10=Math.max(stats4.detect10||0,score4);save4();if(score4===total)reward('Детектив');
+ el.innerHTML='<h3>Верно '+score4+' из '+total+'</h3><p>Даже близкий пересказ может звучать как оригинал. Проверяй цитаты по книге.</p><button class="btn" onclick="d4=score4=0;detective()">Сыграть снова</button>';return}
+ const [author,book,quote,copy,hint]=passages[d4],order=shuffle([0,1]);
+ el.innerHTML='<div class="game-top"><b>Раунд '+(d4+1)+' из '+total+'</b><span>Верно '+score4+'</span></div><div class="litbar"><i style="width:'+d4*10+'%"></i></div><small>Автор оригинала</small><h3>'+author+'</h3><div class="duo">'+order.map((n,j)=>'<button class="pick4"><b>'+(j?'Б':'А')+'</b>'+[quote,copy][n]+'</button>').join('')+'</div><div role="status" id="answer4"></div>';
+ $$('.pick4').forEach((b,j)=>b.onclick=()=>{let ok=order[j]===0;if(ok){score4++;cheer('Верно! Это '+author+'.')}
+ $$('.pick4').forEach((a,k)=>{a.disabled=true;a.classList.add(order[k]?'ai4':'real4');a.querySelector('b').textContent+=(order[k]?' · Вариант ИИ':' · Оригинал')});
+ $('.litbar i').style.width=(d4+1)*10+'%';$('#detective .game-top span').textContent='Верно '+score4;
+ $('#answer4').innerHTML='<p><b>'+(ok?'Верно! ':'Это вариант ИИ. ')+'</b>Оригинал '+(order[0]?'Б':'А')+' из произведения «'+book+'».</p><p>'+hint+'</p><button class="btn small" onclick="d4++;detective()">'+(d4===total-1?'Итоги':'Далее →')+'</button>'})
 }
 detective();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 $('#myPrompts').onclick=()=>{$('#lookup').value='';$('[data-cat="mine"]').click()};
 $('#diploma').onclick=()=>{
  const name=$('#student').value.trim();if(!name){$('#needs').textContent='Напиши имя, которое появится на сертификате.';$('#student').focus();return}
@@ -1985,13 +2014,13 @@ $('#diploma').onclick=()=>{
  title4('ИТШ № 27    /    ПРОМТ-ЛАБОРАТОРИЯ',206,38,'#bdb3ff');
  title4('СЕРТИФИКАТ',410,146);title4('Мастер РЗКФ',540,87,'#bffa69');title4('за прохождение учебного тренажёра',620,42,'#c7cfe9',400);
  title4(name,821,102);title4('Сборка промтов     6 / 6             Тест     '+stats4.best+' / 10',970,47,'#bffa69');
- title4('Липецк     /     '+new Date().toLocaleDateString('ru-RU'),1150,38);title4('kastegancev-del.github.io/goose-lab/',1245,34,'#bdb3ff',400);
+ title4('Липецк     /     '+new Date().toLocaleDateString('ru-RU'),1150,38);title4('Роль     /     Задача     /     Контекст     /     Формат',1245,34,'#bdb3ff',400);
  let a=document.createElement('a');a.href=can.toDataURL();a.download='Goose-RZKF.png';$('#certView').src=a.href;$('#certView').hidden=false;a.click();$('#needs').textContent='Если загрузка не началась, сохрани картинку ниже.'
 };
 paint4();rank4('#gameMode');rank4('#testMode');
 const light4=on=>{document.body.classList.toggle('day',on);$('#theme').textContent=on?'☾':'☀';$('#theme').setAttribute('aria-label',on?'Включить тёмную тему':'Включить светлую тему');put4('day',on)};
 light4(get4('day',false));$('#theme').onclick=()=>light4(!document.body.classList.contains('day'));
-const tips4={rzkf:'Сначала выбери роль. Кем должен быть твой помощник?',science:'Ниже есть мини-эксперимент. Попробуй угадать слово!',tokens:'Попробуй добавить одно длинное слово.',razbor:'Выбери «Контекст», чтобы найти условия задачи.',compare:'Сравни «Реши» и «Дай подсказку» в чате.',constructor:'Начни с готовой темы и измени одно условие.',fixer:'Сравни баллы до и после правки. Проверь смысл сам.',library:'В разделе «Мои» живут сохранённые запросы.',setup:'Начни с проверки версии Ollama.',game:'Сначала найди в задании класс, время и формат.',authors:'Доверяй книге. Стиль может обмануть.',quiz:'Для сертификата нужны 8 верных ответов.',profile:'Скачай сертификат после игры и теста.'};
+const tips4={rzkf:'Сначала выбери роль. Кем должен быть твой помощник?',science:'Ниже есть мини-эксперимент. Попробуй угадать слово!',razbor:'Выбери «Контекст», чтобы найти условия задачи.',compare:'Сравни готовый ответ и наводящий вопрос.',constructor:'Начни с готовой темы и измени одно условие.',fixer:'Сравни баллы до и после правки. Проверь смысл сам.',library:'В разделе «Мои» живут сохранённые запросы.',setup:'Начни с проверки версии Ollama.',game:'Сначала найди в задании класс, время и формат.',authors:'Доверяй книге. Стиль может обмануть.',quiz:'Для сертификата нужны 8 верных ответов.',profile:'Скачай сертификат после игры и теста.'};
 $('#mascot').onclick=()=>{let section=$$('main section').filter(s=>s.getBoundingClientRect().top<=innerHeight*.45).pop();cheer(tips4[section?.id]||'Привет! Я Гусь. Нажми на меня в любом разделе для подсказки.')};
 $('#hideBird').onclick=()=>{$('#friend').classList.remove('jump');$('#friend').classList.toggle('tiny');$('#hideBird').textContent=$('#friend').classList.contains('tiny')?'🪿':'×'};
 $('#mascot').innerHTML=$('.art').innerHTML;
